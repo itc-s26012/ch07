@@ -28,15 +28,13 @@ body {
 .site-header h1 {
   margin: 0;
   font-size: clamp(1.5rem, 6vw, 2.2rem);
-  /* 画面が狭いほど小さく */
 }
 
 .site-header p {
   margin: 4px 0 0;
 }
 
-/* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
-   ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
+/* ヘッダーの背景画像 */
 .site-header {
   background-image: url("images/cover.webp");
   background-size: cover;
@@ -55,7 +53,7 @@ h2 {
   padding-left: 10px;
 }
 
-/* ===== 場所の表 ===== */
+/* 場所の表 */
 .info {
   width: 100%;
   border-collapse: collapse;
@@ -74,20 +72,19 @@ h2 {
   white-space: nowrap;
 }
 
-/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
-/* ★⑧ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
-.map iframe,
-.video iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: 0;
-  margin-bottom: 16px;
-}
-
+/* 地図 */
 .map iframe {
-  aspect-ratio: 4 / 3;
+  display: block;
+  width: 100%;
+  height: 350px;
+  border: 0;
+}
+
+/* 動画 */
+.video {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .video iframe {
@@ -96,7 +93,6 @@ h2 {
   aspect-ratio: 16 / 9;
   height: auto;
   border: 0;
-  margin-bottom: 16px;
 }
 
 .note {
@@ -104,7 +100,7 @@ h2 {
   color: #666666;
 }
 
-/* ===== お問い合わせフォーム ===== */
+/* お問い合わせフォーム */
 .contact label {
   display: block;
   margin-top: 12px;
@@ -138,7 +134,7 @@ h2 {
   margin-top: 24px;
 }
 
-/* ===== PC（幅 800px 以上）では、表と地図を横並びに ===== */
+/* PC：場所の表と地図を横並びにする */
 @media (min-width: 800px) {
   .location {
     display: grid;
@@ -148,11 +144,21 @@ h2 {
   }
 
   .info {
-    width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+/* スマートフォン：動画を1列にする */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
   }
 
-  .map {
-    width: 100%;
-    min-width: 0;
+  .video {
+    grid-template-columns: 1fr;
+  }
+
+  .info th {
+    white-space: normal;
   }
 }
