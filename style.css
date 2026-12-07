@@ -1,5 +1,6 @@
 :root {
-  --main-color: #b91c1c;   /* 首里城の赤 */
+  --main-color: #b91c1c;
+  /* 首里城の赤 */
   --bg-color: #fff8f0;
   --text-color: #222222;
 }
@@ -23,10 +24,13 @@ body {
   text-align: center;
   padding: 24px 16px;
 }
+
 .site-header h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 6vw, 2.2rem); /* 画面が狭いほど小さく */
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  /* 画面が狭いほど小さく */
 }
+
 .site-header p {
   margin: 4px 0 0;
 }
@@ -34,13 +38,16 @@ body {
 /* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
    ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
 .site-header {
-
+  background-image: url("images/cover.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .container {
-  max-width: 800px;
+  max-width: 1100px;
   margin: 32px auto;
-  padding: 0 16px;
+  padding: 0 24px;
 }
 
 h2 {
@@ -54,6 +61,7 @@ h2 {
   border-collapse: collapse;
   margin-bottom: 16px;
 }
+
 .info th,
 .info td {
   border-bottom: 1px solid #e5d5c5;
@@ -61,6 +69,7 @@ h2 {
   text-align: left;
   vertical-align: top;
 }
+
 .info th {
   white-space: nowrap;
 }
@@ -71,13 +80,23 @@ h2 {
 .video iframe {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
   height: auto;
+  border: 0;
+  margin-bottom: 16px;
 }
+
 .map iframe {
   aspect-ratio: 4 / 3;
 }
+
 .video iframe {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  margin-bottom: 16px;
 }
 
 .note {
@@ -91,6 +110,7 @@ h2 {
   margin-top: 12px;
   font-weight: bold;
 }
+
 .contact input,
 .contact textarea {
   width: 100%;
@@ -99,6 +119,7 @@ h2 {
   border: 1px solid #cccccc;
   border-radius: 4px;
 }
+
 .contact button,
 .btn {
   display: inline-block;
@@ -112,6 +133,7 @@ h2 {
   cursor: pointer;
   text-decoration: none;
 }
+
 .mail {
   margin-top: 24px;
 }
@@ -119,14 +141,18 @@ h2 {
 /* ===== PC（幅 800px 以上）では、表と地図を横並びに ===== */
 @media (min-width: 800px) {
   .location {
-    display: flex;
-    gap: 4%;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 24px;
+    align-items: start;
   }
+
   .info {
-    width: 32%;
+    width: 100%;
   }
+
   .map {
-    width: 64%;
+    width: 100%;
+    min-width: 0;
   }
 }
